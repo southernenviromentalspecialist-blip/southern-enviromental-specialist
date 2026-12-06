@@ -1,0 +1,46 @@
+media:
+  input: media
+  output: /media
+
+content:
+  - name: blog
+    label: Blog Posts
+    type: collection
+    path: content/blog
+    filename: "{year}-{month}-{day}-{primary}.md"
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: date
+        label: Publication Date
+        type: date
+        required: true
+      - name: body
+        label: Article
+        type: rich-text
+        required: true
+
+  - name: reviews
+    label: Customer Reviews
+    type: collection
+    path: content/reviews
+    filename: "{primary}.md"
+    fields:
+      - name: customer
+        label: Customer Name
+        type: string
+        required: true
+      - name: date
+        label: Review Date
+        type: date
+        required: true
+      - name: rating
+        label: Star Rating
+        type: number
+        required: true
+      - name: review
+        label: Review
+        type: text
+        required: true
