@@ -87,6 +87,49 @@
         <small class="form-help">This form opens an email draft on your device. It does not store or submit information on this website.</small>
       </form>
     </section>
+      <section class="section review-submit-section" id="submit-review">
+      <div class="section-heading">
+        <p class="eyebrow">Share your experience</p>
+        <h2>We'd love to hear from you.</h2>
+        <p>Your feedback helps us continue improving. All reviews are checked before they appear publicly.</p>
+      </div>
+
+      <form name="review-submission" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="review-submission">
+        <p hidden>
+          <label>Leave this field empty: <input name="bot-field"></label>
+        </p>
+
+        <label for="review-customer">Your name</label>
+        <input id="review-customer" name="customer" type="text" required>
+
+        <label for="review-email">Email address</label>
+        <input id="review-email" name="email" type="email" required>
+
+        <label for="review-rating">Star rating</label>
+        <select id="review-rating" name="rating" required>
+          <option value="">Select a rating</option>
+          <option value="5">★★★★★ - Excellent</option>
+          <option value="4">★★★★ - Very good</option>
+          <option value="3">★★★ - Good</option>
+          <option value="2">★★ - Fair</option>
+          <option value="1">★ - Needs improvement</option>
+        </select>
+
+        <label for="review-text">Your review</label>
+        <textarea id="review-text" name="review" rows="5" required></textarea>
+
+        <p>
+          <label>
+            <input type="checkbox" name="marketing-consent" value="yes">
+            I would like to receive occasional promotions, special offers, and blog updates by email.
+          </label>
+        </p>
+
+        <button class="button gold-button" type="submit">Submit Review</button>
+        <small class="form-help">Your review will be checked by our team before it is published. Marketing emails are optional and require your permission.</small>
+      </form>
+    </section>
   </main>
 
   <footer class="footer">
