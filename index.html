@@ -87,7 +87,22 @@
         <small class="form-help">This form opens an email draft on your device. It does not store or submit information on this website.</small>
       </form>
     </section>
-      <section class="section review-submit-section" id="submit-review">
+    <section class="section" id="customer-reviews-preview">
+  <div class="section-heading">
+    <p class="eyebrow">Customer Experiences</p>
+    <h2>What Our Customers Say</h2>
+    <p>We appreciate the customers who trust us with their homes and businesses.</p>
+  </div>
+
+  <div id="homepage-reviews" class="service-grid">
+    <p>Loading customer reviews...</p>
+  </div>
+
+  <div style="text-align:center; margin-top:25px;">
+    <a class="button blue-button" href="reviews.html">Read All Customer Reviews</a>
+  </div>
+</section>  
+    <section class="section review-submit-section" id="submit-review">
       <div class="section-heading">
         <p class="eyebrow">Share your experience</p>
         <h2>We'd love to hear from you.</h2>
@@ -140,5 +155,84 @@
     <small class="copyright">© <span id="year"></span> Southern Enviromental Specialist. All rights reserved.</small>
   </footer>
   <script src="script.js"></script>
+<script>
+(async function () {
+  const area = document.getElementById("homepage-reviews");
+  const folder = "https://api.github.com/repos/southernenviromentalspecialist-blip/southern-enviromental-specialist/contents/content/reviews?ref=main";
+
+  try {
+    const response = await fetch(folder);
+    if (!response.ok) throw new Error("Reviews unavailable");
+
+    const files = await response.json();
+    const markdownFiles = files.filter(file => file.name.endsWith(".md"));
+
+    const reviews = await Promise.all(markdownFiles.map(async file => {
+      const result = await fetch(file.download_url);
+      if (!result.ok) return null;
+
+      const content = await result.text();
+      const match = content.match(/^---\s*\n([\s\S]*?)\n---/);
+      if (!match) return null;
+
+      const data = match[1];
+      const get = name => {
+        const found = data.match(new RegExp("^" + name + ":\\s*(.*)$", "m"));
+        return found ? found[1].trim() : "";
+      };
+
+      const lines = data.split(/\r?\n/);
+      const start = lines.findIndex(line => /^review:\s*/.test(line));
+      if (start < 0) return null;
+
+      const first = lines[start].replace(/^review:\s*/, "");
+      const review = [">-", ">", "|-", "|"].includes(first)
+        ? lines.slice(start + 1).filter(line => /^\s+/.test(line)).map(line => line.trim()).join(" ")
+        : first.replace(/^['"]|['"]$/g, "");
+
+      return {
+        customer: get("customer").replace(/^['"]|['"]$/g, ""),
+        rating: Number(get("rating")),
+        review,
+        date: get("date")
+      };
+    }));
+
+    const approved = reviews
+      .filter(r => r && r.customer && r.review && r.rating >= 1 && r.rating <= 5)
+      .sort((a, b) => new Date(b.date) - new Date(a.date))
+      .slice(0, 2);
+
+    area.textContent = "";
+
+    if (!approved.length) {
+      area.textContent = "Customer reviews will appear here as they are published.";
+      return;
+    }
+
+    approved.forEach(review => {
+      const card = document.createElement("article");
+      card.className = "service-card";
+      card.style.padding = "22px";
+
+      const name = document.createElement("h3");
+      name.textContent = review.customer;
+
+      const stars = document.createElement("p");
+      stars.textContent = "★".repeat(review.rating) + "☆".repeat(5 - review.rating);
+      stars.style.color = "#d5ad45";
+      stars.style.fontSize = "20px";
+
+      const words = document.createElement("p");
+      words.textContent = review.review;
+
+      card.append(name, stars, words);
+      area.appendChild(card);
+    });
+  } catch (error) {
+    area.textContent = "Customer reviews are temporarily unavailable.";
+  }
+})();
+</script>
 </body>
 </html>
