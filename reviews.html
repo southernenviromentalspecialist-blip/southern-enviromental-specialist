@@ -1,20 +1,86 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Read customer reviews for Southern Enviromental Specialist in Waycross and surrounding South Georgia communities.">
   <title>Customer Reviews | Southern Enviromental Specialist</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+
+  <style>
+    .reviews-list {
+      display: grid;
+      gap: 22px;
+      max-width: 900px;
+      margin: 30px auto;
+    }
+
+    .review-card {
+      background: white;
+      padding: 25px;
+      border-radius: 14px;
+      border-left: 5px solid #d5ad45;
+      box-shadow: 0 3px 14px rgba(0, 0, 0, 0.08);
+    }
+
+    .review-card h3 {
+      margin: 0 0 8px;
+    }
+
+    .review-stars {
+      color: #d5ad45;
+      letter-spacing: 3px;
+      font-size: 21px;
+      margin-bottom: 8px;
+    }
+
+    .review-date {
+      font-size: 0.9rem;
+      opacity: 0.7;
+    }
+
+    .review-message {
+      line-height: 1.7;
+      margin-top: 14px;
+    }
+
+    #reviews-status {
+      text-align: center;
+      padding: 20px;
+    }
+
+    .reviews-actions {
+      text-align: center;
+      margin: 40px auto;
+    }
+  </style>
 </head>
+
 <body>
+  <div class="topline">
+    <span>Waycross, Georgia &amp; surrounding communities</span>
+    <span>Gold Tier Service • Clean Spaces. Healthy Places.</span>
+  </div>
 
   <header class="site-header">
-    <a class="brand" href="index.html">
-      <span class="brand-name">Southern Enviromental <b>Specialist</b></span>
+    <a class="brand" href="index.html#home" aria-label="Southern Enviromental Specialist home">
+      <span class="brand-mark"><span class="sun"></span><span class="palm">♣</span><strong>SE</strong></span>
+      <span class="brand-name">Southern Enviromental <b>Specialist</b><small>LLC · Cleaning &amp; Grounds Services</small></span>
     </a>
 
+    <div class="header-contact">
+      <a href="tel:19128065214">(912) 806-5214</a>
+      <a href="mailto:southernenviromentalspecialist@gmail.com">southernenviromentalspecialist@gmail.com</a>
+    </div>
+
+    <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+
     <nav class="main-nav" aria-label="Main navigation">
-      <a href="index.html">Home</a>
+      <a href="index.html#home">Home</a>
       <a href="index.html#services">Services</a>
       <a href="index.html#about">About</a>
       <a href="reviews.html">Reviews</a>
@@ -26,33 +92,172 @@
   <main>
     <section class="section">
       <div class="section-heading">
-        <p class="eyebrow">Customer experiences</p>
-        <h1>Customer Reviews</h1>
-        <p>We appreciate customers taking the time to share their experiences with Southern Enviromental Specialist.</p>
+        <p class="eyebrow">Customer Experiences</p>
+        <h1>What Our Customers Say</h1>
+        <p>We appreciate every customer who takes the time to share an experience with Southern Enviromental Specialist.</p>
       </div>
 
-      <div class="service-note">
-        Customer reviews will appear here after they have been reviewed and approved.
-      </div>
+      <div id="reviews-status">Loading customer reviews...</div>
+      <div class="reviews-list" id="reviews-list"></div>
 
-      <div class="section-heading">
+      <div class="reviews-actions">
         <h2>Have you worked with us?</h2>
-        <p>We would appreciate hearing about your experience.</p>
+        <p>We would love to hear about your experience.</p>
         <a class="button gold-button" href="index.html#submit-review">Submit a Review</a>
       </div>
     </section>
   </main>
 
   <footer class="footer">
+    <div class="footer-flower">✿</div>
     <div>
-      <a class="footer-brand" href="index.html">Southern Enviromental Specialist</a>
+      <a class="footer-brand" href="index.html#home">Southern Enviromental Specialist</a>
       <p>Clean Spaces. Healthy Places. A Greener Tomorrow.</p>
+    </div>
+    <div class="footer-links">
+      <a href="index.html#services">Services</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#quote">Request an Estimate</a>
     </div>
     <div class="footer-contact">
       <a href="tel:19128065214">(912) 806-5214</a>
       <a href="mailto:southernenviromentalspecialist@gmail.com">Email us</a>
     </div>
+    <small class="copyright">© <span id="year"></span> Southern Enviromental Specialist. All rights reserved.</small>
   </footer>
 
+  <script>
+    const reviewsFolder =
+      "https://api.github.com/repos/southernenviromentalspecialist-blip/southern-enviromental-specialist/contents/content/reviews?ref=main";
+
+    function readField(frontmatter, field) {
+      const match = frontmatter.match(
+        new RegExp("^" + field + ":\\s*(.*)$", "m")
+      );
+      return match ? match[1].trim() : "";
+    }
+
+    function parseReview(markdown) {
+      const match = markdown.match(/^---\s*\n([\s\S]*?)\n---/);
+      if (!match) return null;
+
+      const frontmatter = match[1];
+
+      const customer = readField(frontmatter, "customer")
+        .replace(/^['"]|['"]$/g, "");
+
+      const date = readField(frontmatter, "date")
+        .replace(/^['"]|['"]$/g, "");
+
+      const rating = Number(readField(frontmatter, "rating"));
+
+      const lines = frontmatter.split(/\r?\n/);
+      const reviewIndex = lines.findIndex(line => /^review:\s*/.test(line));
+
+      if (reviewIndex === -1) return null;
+
+      const firstLine = lines[reviewIndex].replace(/^review:\s*/, "");
+      let review = "";
+
+      if ([">-", ">", "|-", "|"].includes(firstLine)) {
+        review = lines.slice(reviewIndex + 1)
+          .filter(line => /^\s+/.test(line))
+          .map(line => line.trim())
+          .join(" ");
+      } else {
+        review = firstLine.replace(/^['"]|['"]$/g, "");
+      }
+
+      return { customer, date, rating, review };
+    }
+
+    async function loadReviews() {
+      const status = document.getElementById("reviews-status");
+      const list = document.getElementById("reviews-list");
+
+      try {
+        const response = await fetch(reviewsFolder);
+
+        if (!response.ok) {
+          throw new Error("Could not retrieve reviews.");
+        }
+
+        const files = await response.json();
+        const markdownFiles = files.filter(file =>
+          file.name.endsWith(".md")
+        );
+
+        const reviews = await Promise.all(
+          markdownFiles.map(async file => {
+            const fileResponse = await fetch(file.download_url);
+
+            if (!fileResponse.ok) return null;
+
+            const markdown = await fileResponse.text();
+            return parseReview(markdown);
+          })
+        );
+
+        const approvedReviews = reviews
+          .filter(review =>
+            review &&
+            review.customer &&
+            review.review &&
+            review.rating >= 1 &&
+            review.rating <= 5
+          )
+          .sort((a, b) => new Date(b.date) - new Date(a.date));
+
+        status.textContent = "";
+
+        if (approvedReviews.length === 0) {
+          status.textContent =
+            "Customer reviews will appear here as they are published.";
+          return;
+        }
+
+        approvedReviews.forEach(review => {
+          const card = document.createElement("article");
+          card.className = "review-card";
+
+          const heading = document.createElement("h3");
+          heading.textContent = review.customer;
+
+          const stars = document.createElement("div");
+          stars.className = "review-stars";
+          stars.textContent =
+            "★".repeat(review.rating) +
+            "☆".repeat(5 - review.rating);
+
+          const date = document.createElement("p");
+          date.className = "review-date";
+
+          const parsedDate = new Date(review.date + "T00:00:00");
+          date.textContent = Number.isNaN(parsedDate.getTime())
+            ? review.date
+            : parsedDate.toLocaleDateString("en-US", {
+                year: "numeric",
+                month: "long",
+                day: "numeric"
+              });
+
+          const message = document.createElement("p");
+          message.className = "review-message";
+          message.textContent = review.review;
+
+          card.append(heading, stars, date, message);
+          list.appendChild(card);
+        });
+
+      } catch (error) {
+        status.textContent =
+          "Customer reviews are temporarily unavailable. Please check back later.";
+      }
+    }
+
+    loadReviews();
+  </script>
+
+  <script src="script.js"></script>
 </body>
 </html>
