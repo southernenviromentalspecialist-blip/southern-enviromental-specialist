@@ -13,25 +13,3 @@ a{color:inherit}.topline{display:flex;justify-content:space-between;gap:1rem;pad
 .footer{position:relative;display:grid;grid-template-columns:2fr 1fr 1fr;gap:1.5rem;padding:2.5rem 7vw 3.5rem;background:#073f70;color:white;border-top:7px solid var(--gold);overflow:hidden}.footer:after{content:"";position:absolute;right:-70px;top:-120px;width:260px;height:260px;border:25px solid #70c7e844;border-radius:50%}.footer-brand{font-family:"Playfair Display";font-size:1.35rem;font-weight:800;text-decoration:none}.footer p{margin:.3rem 0;color:#d5edf8;font-size:.88rem}.footer-links,.footer-contact{display:flex;flex-direction:column;gap:.45rem}.footer a{color:white;text-decoration:none}.copyright{grid-column:1/-1;border-top:1px solid #ffffff33;padding-top:1rem;color:#c6e0ee}.footer-flower{position:absolute;right:6%;bottom:2%;font-size:3rem;color:var(--pink);opacity:.9}
 @media(max-width:800px){.topline{font-size:.68rem}.site-header{grid-template-columns:1fr auto}.brand-name{font-size:1.15rem}.header-contact{grid-column:1/-1;align-items:flex-start;margin:.8rem 0 0 88px;font-size:.78rem}.menu-toggle{display:block;grid-column:2;grid-row:1;border:0;background:var(--gold);border-radius:8px;padding:.55rem .75rem;font-size:1.2rem}.main-nav{display:none;grid-column:1/-1;flex-direction:column}.main-nav.open{display:flex}.hero{grid-template-columns:1fr;padding:2.5rem 6vw}.hero-visual{min-height:260px;margin-top:1rem}.hero-visual img{height:280px}.intro-strip{grid-template-columns:1fr}.service-grid{grid-template-columns:repeat(2,1fr)}.about-section,.service-area,.quote-section{grid-template-columns:1fr}.footer{grid-template-columns:1fr 1fr}.footer>div:first-of-type{grid-column:1/-1}}
 @media(max-width:520px){.topline{flex-direction:column;gap:.1rem}.brand-mark{width:60px;height:60px}.brand-name{font-size:1rem}.brand-name small{font-size:.55rem}.header-contact{margin-left:0}.hero h1{font-size:2.8rem}.service-grid{grid-template-columns:1fr}.service-card img{height:210px}.section{padding:3rem 5vw}.about-section,.quote-section{padding:3rem 6vw}.footer{grid-template-columns:1fr}.copyright{grid-column:1}.footer-links,.footer-contact{gap:.25rem}}
-.brand-logo{
-  display:block;
-  max-width:300px;
-  max-height:110px;
-  width:auto;
-  height:auto;
-  object-fit:contain;
-}
-
-@media(max-width:800px){
-  .brand-logo{
-    max-width:230px;
-    max-height:90px;
-  }
-}
-
-@media(max-width:520px){
-  .brand-logo{
-    max-width:190px;
-    max-height:76px;
-  }
-}
